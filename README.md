@@ -1,264 +1,205 @@
-<div align="">
+# 🚕 HTML Event Ride
 
-#  EventRide | Carpool Platform for Events
+**EventRide** is a one-page **carpool planner for events**: create a trip to a concert, a match or a picnic, let your friends add their share of the taxi fare, and see at once who paid, who still owes and how much everybody saved. ✨ It has a light and a dark theme, a live stats badge in the header and a ready demo trip. The interface is in Uzbek (new Latin alphabet).
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?logo=tailwindcss&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+One `index.html` file with **HTML, Tailwind CSS (CDN) and vanilla JavaScript**. No build step, no backend: the data stays in your browser's `localStorage`. ⚡
 
+<p align="left">
+  <img src="https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-%2306B6D4.svg?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Font_Awesome-%23528DD7.svg?style=for-the-badge&logo=fontawesome&logoColor=white" alt="Font Awesome">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="MIT License">
+</p>
 
+## 📚 Table of Contents
 
+- [✨ Features](#-features)
+- [📸 Screenshots](#-screenshots)
+- [🧭 How to Use](#-how-to-use)
+- [🧮 How the Split Works](#-how-the-split-works)
+- [🚀 Getting Started](#-getting-started)
+- [🎨 Customizing](#-customizing)
+- [🗂 Structure](#-structure)
+- [🛠 Tech Stack](#-tech-stack)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📬 Connect with Me](#-connect-with-me)
 
-</div>
+## ✨ Features
 
----
+- 🗓 **Create an event** with a name, start and destination address, date, time, 2–20 seats and a taxi class: Econom (45,000 söm), Comfort+ (75,000 söm) or Business (120,000 söm).
+- ✅ **Validation** with toast messages: empty fields, a seat count outside 2–20 and past dates are rejected.
+- 🙋 **Join the trip:** every friend enters a name, a contribution and a payment method (Click, Payme or cash). The event card shows the expected share and a `2/4 qatnaşçi` counter.
+- 📊 **Results page** with the taxi price, number of riders, the collected total and the fair share per person, plus a table of riders with a *Tölangan* (paid) or *Qisman* (partial) status.
+- 💸 **Savings message:** a red warning shows how much is still missing; once the fare is covered it shows how much each rider saved and any extra money collected.
+- 🎬 **Demo trip:** *Demo köriş* loads a ready four-person Comfort+ trip and opens its results.
+- 📈 **Live header badges** for the rider count and the percent of the fare collected.
+- 🌓 **Light and dark theme** with a sun/moon toggle, remembered between visits.
+- 💾 **Saved in the browser:** the event and riders survive a page reload; *Yangi tadbir* clears everything after a confirmation.
+- 📩 **Contact page** with real phone and email links and a validated message form (front-end only, nothing is sent).
+- 🔒 **Safe rendering:** names and addresses are HTML-escaped, so typed markup is shown as text and never runs.
+- 📱 **Responsive** from 390 px phones (swipeable tab bar) to wide desktops.
 
-## 📖 About The Project
+## 📸 Screenshots
 
-**EventRide** is a modern and user-friendly platform designed for groups of friends planning to attend events together - concerts, football matches, picnics, or any other gathering. Split taxi costs fairly and travel together!
+> The screenshots show the Uzbek interface. Sample names, amounts and dates are demo data.
 
-### 🎯 Key Goals
-- **Save Money** - Share taxi costs and save up to 50%
-- **Convenience** - Multiple people ride in one taxi
-- **Transparency** - Clear overview of who paid what and who owes
-- **Eco-Friendly** - Fewer cars = lower CO2 emissions
+### 🏠 Home
 
----
+| Light | Dark |
+| :---: | :---: |
+| ![Home page](./screenshots/home.webp) | ![Home page in dark mode](./screenshots/dark-home.webp) |
 
-## ✨ Key Features
+<details>
+<summary>Show the full home page</summary>
 
-| Feature | Description |
-|---------|-------------|
-| 🌓 **Dark/Light Mode** | 2 color themes, automatically saved |
-| 📱 **Fully Responsive** | Perfect on mobile, tablet, and desktop |
-| 🎨 **Modern Design** | Glassmorphism, gradients, smooth animations |
-| 💳 **3 Payment Methods** | Click, Payme, Cash |
-| 📊 **Real-time Statistics** | Live participant count and savings percentage |
-| 💾 **LocalStorage** | Data saved in browser, persists after refresh |
-| 📋 **5+ Pages** | Home, Create Event, How It Works, About, Contact |
+![Full home page](./screenshots/home-full.webp)
 
----
+</details>
 
-## 🚀 Quick Start
+### 🗓 Create an event
 
-### 1. Download
+| Empty form | Validation error | Filled in | Dark |
+| :---: | :---: | :---: | :---: |
+| ![Create event form](./screenshots/create.webp) | ![Empty fields error](./screenshots/create-error.webp) | ![Filled form](./screenshots/create-filled.webp) | ![Create event in dark mode](./screenshots/dark-create.webp) |
+
+### 🙋 Join the trip
+
+| Event created | Rider added |
+| :---: | :---: |
+| ![Join page after creating the event](./screenshots/join-created.webp) | ![A rider was added](./screenshots/join-added.webp) |
+
+### 📊 Results
+
+| Money still missing | Fare covered (demo) | Dark |
+| :---: | :---: | :---: |
+| ![Results with a deficit](./screenshots/results-partial.webp) | ![Results of the demo trip](./screenshots/results-demo.webp) | ![Results in dark mode](./screenshots/dark-results.webp) |
+
+### ℹ️ How it works, about and contact
+
+| How it works | About |
+| :---: | :---: |
+| ![How it works](./screenshots/how-it-works.webp) | ![About the project](./screenshots/about.webp) |
+
+| Contact | Validation error | Message sent | Footer |
+| :---: | :---: | :---: | :---: |
+| ![Contact page](./screenshots/contact.webp) | ![Contact form error](./screenshots/contact-error.webp) | ![Contact form sent](./screenshots/contact-sent.webp) | ![Footer](./screenshots/footer.webp) |
+
+### 📱 Tablet and mobile
+
+| Tablet |
+| :---: |
+| ![Tablet home](./screenshots/tablet-home.webp) |
+
+| Home | Create | Error | Event created | Rider added |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Mobile home](./screenshots/mobile-home.webp) | ![Mobile create](./screenshots/mobile-create.webp) | ![Mobile create error](./screenshots/mobile-create-error.webp) | ![Mobile join](./screenshots/mobile-join-created.webp) | ![Mobile rider added](./screenshots/mobile-join-added.webp) |
+
+| Results (missing) | Results (demo) | How it works | About | Footer |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Mobile results with a deficit](./screenshots/mobile-results-partial.webp) | ![Mobile demo results](./screenshots/mobile-results-demo.webp) | ![Mobile how it works](./screenshots/mobile-how-it-works.webp) | ![Mobile about](./screenshots/mobile-about.webp) | ![Mobile footer](./screenshots/mobile-footer.webp) |
+
+| Contact | Contact error | Message sent | Dark home | Dark results | Dark create |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| ![Mobile contact](./screenshots/mobile-contact.webp) | ![Mobile contact error](./screenshots/mobile-contact-error.webp) | ![Mobile message sent](./screenshots/mobile-contact-sent.webp) | ![Mobile dark home](./screenshots/mobile-dark-home.webp) | ![Mobile dark results](./screenshots/mobile-dark-results.webp) | ![Mobile dark create](./screenshots/mobile-dark-create.webp) |
+
+## 🧭 How to Use
+
+1. 🚀 Press **Boşlaş** (or the **Tadbir yaratiş** tab) and fill in the event form, then press **Tadbir yaratiş**.
+2. 🙋 On the join page, each friend types a name and an amount, picks **Click**, **Payme** or **Naqd** and presses **Hissa qöşiş**.
+3. 📊 Press **Hisob-kitobni köriş** to open the results. When the last seat is filled, the app offers to open them for you.
+4. 🔁 Use **Orqaga** to add more riders, or **Yangi tadbir** to clear the data and start over.
+5. 🎬 In a hurry? Press **Demo köriş** on the home page to load a sample trip.
+6. 🌓 Switch between light and dark mode with the round button in the header.
+
+## 🧮 How the Split Works
+
+| Value | Formula |
+| --- | --- |
+| Expected share (join page) | `taxi price ÷ planned seats`, rounded up |
+| Rider status | *Tölangan* if the contribution ≥ the expected share, otherwise *Qisman* |
+| Fair share (results) | `taxi price ÷ riders who joined`, rounded up |
+| Missing money | `taxi price − collected total` (shown while it is above 0) |
+| Saving per rider | `taxi price − fair share` (shown once the fare is covered) |
+| Header badge | `collected total ÷ taxi price`, capped at 100 % |
+
+## 🚀 Getting Started
+
 ```bash
-git clone https://github.com/Iqbolshoh/eventride.git
-cd eventride 
+git clone https://github.com/Iqbolshoh/html-event-ride.git
+cd html-event-ride
 ```
-## Run
-# Just open index.html in your browser
-open index.html
-or
-start index.html
 
-## 3. How to Use
-Create an Event - Set location, time, and number of participants
+Open `index.html` in your browser, or serve the folder:
 
-Add Friends - Enter names and contribution amounts
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
 
-View Calculation - See who paid what and how much you saved
+An internet connection is needed for the Tailwind CSS, Font Awesome and Google Fonts CDNs.
 
-## 📸 Page Previews
+🌐 **Deploy to GitHub Pages:** push the repo, open *Settings → Pages*, choose the `main` branch and the `/ (root)` folder, then save.
 
-## 🏠 Home Page
-Platform introduction
+## 🎨 Customizing
 
-3 key benefits
+- 🚕 **Taxi prices:** edit `taxiPrices` in the `EventRideApp` constructor and the matching `<option>` labels of `#taxiType`.
+- 🎬 **Demo trip:** edit the event and riders in `loadDemo()`.
+- 🎨 **Theme:** the purple-to-pink gradients live in the `<style>` block (`.btn-gradient`, `.nav-tab.active-tab`, `body` backgrounds) and the Tailwind config at the top.
+- 📞 **Contacts:** edit the *Biz bilan boğlaniş* card and the social buttons in the footer.
 
-Platform statistics (500+ events, 2500+ users)
+## 🗂 Structure
 
-## ➕ Create Event
-Event name
+```text
+html-event-ride/
+├── index.html      # the whole app: markup, Tailwind config, styles and the EventRideApp class
+├── screenshots/    # README images (WebP)
+├── LICENSE
+└── README.md
+```
 
-Start and destination locations
+## 🛠 Tech Stack
 
-Date and time
-
-Number of participants (2-20 people)
-
-Taxi type (Econom, Comfort+, Business)
-
-## 👥 Join Event
-Name
-
-Contribution amount
-
-Payment method (Click, Payme, Cash)
-
-## 📊 Calculation
-Total taxi price
-
-Number of participants
-
-Total collected amount
-
-Amount per person
-
-Participant list with payment status
-
-## ❓ How It Works
-3 simple steps to use the platform
-
-## 📞 Contact
-Address, phone, email
-
-Message form
-
-## 🛠️ Built With
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Page structure |
-| CSS3 | Styling & layout |
-| JavaScript (Vanilla) | App logic & interactivity |
-| Chart.js | Data visualization |
-| LocalStorage API | Data persistence |
-
----
-
-## 📁 Project Structure
-
-<pre>
-eventride/
-├── index.html          # Main file (all HTML, CSS, JS)
-├── README.md           # Project documentation
-</pre>
-
-## 🔧 Detailed Features
-
-## 🌓 Dark/Light Mode
-Toggle via sun/moon button in header
-
-Preference saved to localStorage
-
-All elements adapted for both themes
-
-## 💾 LocalStorage
-<pre>
-javascript
-// Stored data structure
-{
-    eventData: {...},      // Event information
-    participants: [...]    // List of participants
-}
-</pre>
-
-# To test the project
-1. Open index.html in your browser
-2. Create a new event
-3. Add 3-4 participants
-4. Check the calculation page
-5. Test Dark/Light mode toggle
-6. Refresh the page - data should persist
-
-## 📈 Future Plans
-Yandex Taxi API integration (real-time pricing)
-
-Telegram bot for reminders
-
-Map showing participant locations
-
-QR code for quick event joining
-
-User profiles and history
-
-Group chat (real-time messaging)
-
-## 👨‍💻 Author
-
-**Iqbolshoh Ilhomjonov**
-
-🚀 Full-Stack Developer
-
-🌍 Uzbekistan, Samarqand
-
-🌐 https://iqbolshoh.uz/
-
-💼 Freelancer & Web Developer
-
-📈 4+ Years of Experience Building Modern Websites
-
----
-
-## ⭐ Support
-
-If you like this project, don't forget to leave a star ⭐ on GitHub. Your support helps motivate the development of more open-source projects.
-
-Thank you for visiting this repository!
-
-
-## 📜 License
-
-This project is open-source and available under the **MIT License**.
+| Technology | Used for |
+| --- | --- |
+| 🧱 HTML5 | Pages, forms and the results table |
+| 🎨 Tailwind CSS (CDN) | Layout, dark mode (`darkMode: 'class'`), custom animations |
+| 🪟 Custom CSS | Glassmorphism cards, gradients, scrollbars |
+| ⚙️ JavaScript | `EventRideApp` class: tabs, validation, split maths, toasts, theme |
+| 💾 localStorage | Saving the event, riders and theme |
+| 🔣 Font Awesome 6 | Icons |
+| 🔤 Google Fonts | Inter typeface |
 
 ## 🤝 Contributing
 
-🎯 Contributions are welcome! If you have suggestions or want to enhance the project, feel free to fork the repository and submit a pull request.
+Contributions are welcome! 🎯
+
+1. 🍴 Fork the repository.
+2. 🌿 Create a branch: `git checkout -b feature/my-idea`.
+3. 💾 Commit your changes: `git commit -m "feat: add my idea"`.
+4. 🚀 Push the branch and open a pull request.
+
+💡 Ideas: removing a rider, editing a contribution, several saved events, a map for the pickup point, a shareable join link.
+
+## 📄 License
+
+This project is licensed under the [MIT License](./LICENSE).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let’s connect! You can reach me on these platforms:
+💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
 
 <div align="center">
-  <table>
-    <tr>
-      <td>
-        <a href="https://iqbolshoh.uz" target="_blank">
-          <img src="https://img.icons8.com/color/48/domain.png" 
-               height="40" width="40" alt="Website" title="Website" />
-        </a>
-      </td>
-      <td>
-        <a href="mailto:iilhomjonov777@gmail.com" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg"
-               height="40" width="40" alt="Email" title="Email" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/iqbolshoh" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg"
-               height="40" width="40" alt="GitHub" title="GitHub" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.linkedin.com/in/iqbolshoh/" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg"
-               height="40" width="40" alt="LinkedIn" title="LinkedIn" />
-        </a>
-      </td>
-      <td>
-        <a href="https://t.me/iqbolshoh_777" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg"
-               height="40" width="40" alt="Telegram" title="Telegram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://wa.me/998997799333" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg"
-               height="40" width="40" alt="WhatsApp" title="WhatsApp" />
-        </a>
-      </td>
-      <td>
-        <a href="https://instagram.com/iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg"
-               height="40" width="40" alt="Instagram" title="Instagram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://x.com/iqbolshoh_777" target="_blank">
-          <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"
-               height="40" width="40" alt="X" title="X (Twitter)" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.youtube.com/@Iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg"
-               height="40" width="40" alt="YouTube" title="YouTube" />
-        </a>
-      </td>
-    </tr>
-  </table>
+
+[![Website](https://img.shields.io/badge/Website-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://iqbolshoh.uz)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iilhomjonov777@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqbolshoh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/iqbolshoh)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+998997799333)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/998997799333)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbolshoh.dev)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/iqbolshoh_dev)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@iqbolshoh_dev)
+
 </div>
