@@ -365,7 +365,7 @@
                     </div>
                 </div>
                 
-                <!-- Navigation Tabs (Headerda) -->
+                <!-- Navigation tabs (in the header) -->
                 <div class="px-6 py-3 flex flex-wrap gap-2 border-b border-gray-200 dark:border-white/10">
                     <button onclick="app.switchTab('home')" id="tabHomeBtn" 
                             class="nav-tab active-tab px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2">
@@ -1200,7 +1200,7 @@ class EventRideApp {
             return;
         }
 
-        const status = amount >= this.eventData.perPersonExpected ? 'tölangan' : 'qisman';
+        const status = amount >= this.eventData.perPersonExpected ? 'paid' : 'partial';
 
         this.participants.push({
             id: Date.now() + Math.random(),
@@ -1252,7 +1252,7 @@ class EventRideApp {
             row.insertCell(0).innerHTML = `<span class="text-gray-900 dark:text-white py-3 px-4 block"><i class="fas fa-user text-purple-500 mr-2"></i>${p.name}</span>`;
             row.insertCell(1).innerHTML = `<span class="text-gray-900 dark:text-white py-3 px-4 block">${p.amount.toLocaleString()} söm</span>`;
             row.insertCell(2).innerHTML = `<span class="text-gray-900 dark:text-white py-3 px-4 block"><i class="fas ${p.paymentMethod === 'click' ? 'fa-credit-card' : p.paymentMethod === 'payme' ? 'fa-mobile-alt' : 'fa-money-bill'} mr-1"></i> ${p.paymentMethod.toUpperCase()}</span>`;
-            row.insertCell(3).innerHTML = `<span class="py-3 px-4 block ${p.status === 'tölangan' ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-400'} font-semibold">${p.status === 'tölangan' ? '✅ Tölangan' : '⚠️ Qisman'}</span>`;
+            row.insertCell(3).innerHTML = `<span class="py-3 px-4 block ${p.status === 'paid' ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-400'} font-semibold">${p.status === 'paid' ? '✅ Tölangan' : '⚠️ Qisman'}</span>`;
         });
 
         const savingsMsg = document.getElementById('savingsMessage');
@@ -1301,7 +1301,11 @@ class EventRideApp {
             const data = JSON.parse(saved);
             if (data.eventData && data.participants.length > 0) {
                 this.eventData = data.eventData;
-                this.participants = data.participants;
+                // Older saves stored the payment status in Uzbek
+                this.participants = data.participants.map(p => ({
+                    ...p,
+                    status: p.status === 'paid' || p.status === "to'langan" ? 'paid' : 'partial'
+                }));
                 this.updateEventSummary();
                 this.updateLiveStats();
             }
