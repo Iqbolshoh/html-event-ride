@@ -9,10 +9,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -280,27 +280,15 @@
             color: rgba(255, 255, 255, 0.4) !important;
         }
         
-        /* Light mode text colors */
-        .text-white {
-            color: #1f2937 !important;
+        /* Navigation tabs scroll sideways on phones instead of wrapping */
+        .nav-scroll {
+            scrollbar-width: none;
         }
-        
-        .text-white\/70 {
-            color: rgba(31, 41, 55, 0.7) !important;
+
+        .nav-scroll::-webkit-scrollbar {
+            display: none;
         }
-        
-        .text-white\/60 {
-            color: rgba(31, 41, 55, 0.6) !important;
-        }
-        
-        .text-white\/50 {
-            color: rgba(31, 41, 55, 0.5) !important;
-        }
-        
-        .text-white\/40 {
-            color: rgba(31, 41, 55, 0.4) !important;
-        }
-        
+
         /* Dark mode border */
         .dark .border-white\/10 {
             border-color: rgba(255, 255, 255, 0.1) !important;
@@ -327,7 +315,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
             
             <!-- ========== HEADER with Navigation ========== -->
-            <header class="glass rounded-2xl mb-8 shadow-2xl sticky top-4 z-50 transition-all duration-300">
+            <header class="glass rounded-2xl mb-8 shadow-2xl relative md:sticky md:top-4 z-40 transition-all duration-300">
                 <!-- Top bar with logo, stats and theme toggle -->
                 <div class="px-6 py-4 border-b border-white/10 dark:border-white/10">
                     <div class="flex flex-col md:flex-row justify-between items-center gap-4">
@@ -349,16 +337,16 @@
                             <div class="glass px-4 py-2 rounded-full flex items-center gap-2 dark:bg-white/5 bg-black/5">
                                 <i class="fas fa-users text-purple-500 text-sm"></i>
                                 <span class="text-gray-700 dark:text-white text-sm" id="liveParticipantsCount">0</span>
-                                <span class="text-gray-500 dark:text-white/50 text-xs">qatnaşçi</span>
+                                <span class="text-gray-500 dark:text-white/50 text-xs whitespace-nowrap">qatnaşçi</span>
                             </div>
                             <div class="glass px-4 py-2 rounded-full flex items-center gap-2 dark:bg-white/5 bg-black/5">
                                 <i class="fas fa-chart-line text-green-500 text-sm"></i>
                                 <span class="text-gray-700 dark:text-white text-sm" id="liveSavingsPercent">0</span>
-                                <span class="text-gray-500 dark:text-white/50 text-xs">% tejamkorlik</span>
+                                <span class="text-gray-500 dark:text-white/50 text-xs whitespace-nowrap">% yiğildi</span>
                             </div>
                             
                             <!-- Dark/Light Mode Toggle Button -->
-                            <button id="themeToggle" class="theme-toggle glass w-12 h-12 rounded-full flex items-center justify-center dark:bg-white/5 bg-black/5 hover:scale-110 transition-all duration-300">
+                            <button id="themeToggle" aria-label="Dark/Light mode" class="theme-toggle glass w-12 h-12 rounded-full flex items-center justify-center dark:bg-white/5 bg-black/5 hover:scale-110 transition-all duration-300">
                                 <i id="themeIcon" class="fas fa-moon text-purple-500 text-xl"></i>
                             </button>
                         </div>
@@ -366,33 +354,33 @@
                 </div>
                 
                 <!-- Navigation tabs (in the header) -->
-                <div class="px-6 py-3 flex flex-wrap gap-2 border-b border-gray-200 dark:border-white/10">
+                <nav class="nav-scroll px-4 sm:px-6 py-3 flex flex-nowrap md:flex-wrap gap-2 overflow-x-auto border-b border-gray-200 dark:border-white/10">
                     <button onclick="app.switchTab('home')" id="tabHomeBtn" 
-                            class="nav-tab active-tab px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2">
+                            class="nav-tab shrink-0 whitespace-nowrap active-tab px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2">
                         <i class="fas fa-home"></i>
                         <span>Boş sahifa</span>
                     </button>
                     <button onclick="app.switchTab('create')" id="tabCreateBtn" 
-                            class="nav-tab px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10">
+                            class="nav-tab shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10">
                         <i class="fas fa-plus-circle"></i>
                         <span>Tadbir yaratiş</span>
                     </button>
-                    <button onclick="app.switchTab('howitworks')" id="tabHowBtn" 
-                            class="nav-tab px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10">
+                    <button onclick="app.switchTab('howitworks')" id="tabHowitworksBtn" 
+                            class="nav-tab shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10">
                         <i class="fas fa-question-circle"></i>
                         <span>Qanday işlaydi</span>
                     </button>
                     <button onclick="app.switchTab('about')" id="tabAboutBtn" 
-                            class="nav-tab px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10">
+                            class="nav-tab shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10">
                         <i class="fas fa-info-circle"></i>
                         <span>Loyiha haqida</span>
                     </button>
                     <button onclick="app.switchTab('contact')" id="tabContactBtn" 
-                            class="nav-tab px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10">
+                            class="nav-tab shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10">
                         <i class="fas fa-envelope"></i>
                         <span>Boğlaniş</span>
                     </button>
-                </div>
+                </nav>
             </header>
 
             <!-- ========== PAGE 1: HOME ========== -->
@@ -413,7 +401,7 @@
                         <button onclick="app.switchTab('create')" class="btn-gradient px-8 py-3 rounded-xl text-white font-semibold flex items-center gap-2">
                             <i class="fas fa-rocket"></i> Boşlaş
                         </button>
-                        <button onclick="app.showDemo()" class="glass px-8 py-3 rounded-xl text-gray-700 dark:text-white font-semibold flex items-center gap-2 hover:bg-gray-100 dark:hover:bg-white/10 transition">
+                        <button onclick="app.loadDemo()" class="glass px-8 py-3 rounded-xl text-gray-700 dark:text-white font-semibold flex items-center gap-2 hover:bg-gray-100 dark:hover:bg-white/10 transition">
                             <i class="fas fa-play"></i> Demo köriş
                         </button>
                     </div>
@@ -638,7 +626,7 @@
                 <div class="mb-6">
                     <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-3">
                         <i class="fas fa-chart-line text-purple-500"></i>
-                        Hisob-kitot va statistika
+                        Hisob-kitob va statistika
                     </h2>
                     <p class="text-gray-600 dark:text-white/70">Barça qatnaşçilar va tölovlar haqida batafsil ma'lumot</p>
                 </div>
@@ -867,14 +855,14 @@
                                 <i class="fas fa-phone text-pink-500 text-xl"></i>
                                 <div>
                                     <p class="text-gray-500 dark:text-white/50 text-sm">Telefon</p>
-                                    <p class="text-gray-900 dark:text-white">+998 (90) 123 45 67</p>
+                                    <a href="tel:+998997799333" class="text-gray-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400">+998 99 779 93 33</a>
                                 </div>
                             </div>
                             <div class="flex items-center gap-4 p-3 glass rounded-xl">
                                 <i class="fas fa-envelope text-green-500 text-xl"></i>
                                 <div>
                                     <p class="text-gray-500 dark:text-white/50 text-sm">Email</p>
-                                    <p class="text-gray-900 dark:text-white">info@eventride.uz</p>
+                                    <a href="mailto:iilhomjonov777@gmail.com" class="text-gray-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 break-all">iilhomjonov777@gmail.com</a>
                                 </div>
                             </div>
                         </div>
@@ -885,13 +873,13 @@
                             <i class="fas fa-paper-plane text-purple-500"></i>
                             Xabar yuboriş
                         </h3>
-                        <form id="contactForm">
+                        <form id="contactForm" novalidate>
                             <div class="space-y-4">
-                                <input type="text" placeholder="Ismingiz" 
+                                <input type="text" id="contactName" required maxlength="80" placeholder="Ismingiz" 
                                        class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500">
-                                <input type="email" placeholder="Email manzilingiz" 
+                                <input type="email" id="contactEmail" required placeholder="Email manzilingiz" 
                                        class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500">
-                                <textarea rows="4" placeholder="Xabaringiz..." 
+                                <textarea rows="4" id="contactMessage" required maxlength="1000" placeholder="Xabaringiz..." 
                                        class="custom-input w-full px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
                                 <button type="submit" class="w-full btn-gradient py-3 rounded-xl text-white font-semibold flex items-center justify-center gap-2">
                                     <i class="fas fa-paper-plane"></i> Yuboriş
@@ -928,7 +916,6 @@
                     <ul class="space-y-2">
                         <li><button onclick="app.switchTab('about')" class="footer-link text-gray-600 dark:text-white/50 hover:text-purple-600 dark:hover:text-purple-400 text-sm transition flex items-center gap-2"><i class="fas fa-info-circle text-xs"></i> Loyiha haqida</button></li>
                         <li><button onclick="app.switchTab('contact')" class="footer-link text-gray-600 dark:text-white/50 hover:text-purple-600 dark:hover:text-purple-400 text-sm transition flex items-center gap-2"><i class="fas fa-envelope text-xs"></i> Boğlaniş</button></li>
-                        <li><a href="#" class="footer-link text-gray-600 dark:text-white/50 hover:text-purple-600 dark:hover:text-purple-400 text-sm transition flex items-center gap-2"><i class="fas fa-shield-alt text-xs"></i> Maxfiylik siyosati</a></li>
                     </ul>
                 </div>
                 
@@ -938,9 +925,9 @@
                         Tezkor havolalar
                     </h4>
                     <ul class="space-y-2">
-                        <li><a href="#" class="footer-link text-gray-600 dark:text-white/50 hover:text-purple-600 dark:hover:text-purple-400 text-sm transition flex items-center gap-2"><i class="fas fa-star text-xs"></i> FAQ</a></li>
-                        <li><a href="#" class="footer-link text-gray-600 dark:text-white/50 hover:text-purple-600 dark:hover:text-purple-400 text-sm transition flex items-center gap-2"><i class="fas fa-headset text-xs"></i> Qöllab-quvvatlaş</a></li>
-                        <li><a href="#" class="footer-link text-gray-600 dark:text-white/50 hover:text-purple-600 dark:hover:text-purple-400 text-sm transition flex items-center gap-2"><i class="fas fa-blog text-xs"></i> Blog</a></li>
+                        <li><button onclick="app.switchTab('howitworks')" class="footer-link text-gray-600 dark:text-white/50 hover:text-purple-600 dark:hover:text-purple-400 text-sm transition flex items-center gap-2"><i class="fas fa-star text-xs"></i> FAQ</button></li>
+                        <li><button onclick="app.switchTab('contact')" class="footer-link text-gray-600 dark:text-white/50 hover:text-purple-600 dark:hover:text-purple-400 text-sm transition flex items-center gap-2"><i class="fas fa-headset text-xs"></i> Qöllab-quvvatlaş</button></li>
+                        <li><button onclick="app.loadDemo()" class="footer-link text-gray-600 dark:text-white/50 hover:text-purple-600 dark:hover:text-purple-400 text-sm transition flex items-center gap-2"><i class="fas fa-play text-xs"></i> Demo</button></li>
                     </ul>
                 </div>
                 
@@ -962,9 +949,9 @@
                         Ijtimoiy tarmoqlar
                     </h4>
                     <div class="flex gap-3">
-                        <a href="#" class="social-icon w-10 h-10 glass rounded-xl flex items-center justify-center text-gray-600 dark:text-white/60 hover:text-purple-600 dark:hover:text-purple-400 transition"><i class="fab fa-telegram"></i></a>
-                        <a href="#" class="social-icon w-10 h-10 glass rounded-xl flex items-center justify-center text-gray-600 dark:text-white/60 hover:text-pink-600 dark:hover:text-pink-400 transition"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-icon w-10 h-10 glass rounded-xl flex items-center justify-center text-gray-600 dark:text-white/60 hover:text-blue-600 dark:hover:text-blue-400 transition"><i class="fab fa-facebook"></i></a>
+                        <a href="https://t.me/+998997799333" target="_blank" rel="noopener" aria-label="Telegram" class="social-icon w-10 h-10 glass rounded-xl flex items-center justify-center text-gray-600 dark:text-white/60 hover:text-purple-600 dark:hover:text-purple-400 transition"><i class="fab fa-telegram"></i></a>
+                        <a href="https://instagram.com/iqbolshoh.dev" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon w-10 h-10 glass rounded-xl flex items-center justify-center text-gray-600 dark:text-white/60 hover:text-pink-600 dark:hover:text-pink-400 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="https://github.com/iqbolshoh" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon w-10 h-10 glass rounded-xl flex items-center justify-center text-gray-600 dark:text-white/60 hover:text-blue-600 dark:hover:text-blue-400 transition"><i class="fab fa-github"></i></a>
                     </div>
                 </div>
             </div>
@@ -998,26 +985,43 @@ class EventRideApp {
         this.loadEventListeners();
         this.checkStoredData();
         this.updateLiveStats();
-        
+
+        // Events cannot be planned in the past
+        document.getElementById('eventDate').min = this.todayString();
+
         // Payment radio styling
-        document.querySelectorAll('.payment-label').forEach(label => {
-            const radio = label.querySelector('.payment-radio');
-            if (radio && radio.checked) {
-                label.classList.add('bg-purple-500/20', 'border-purple-500');
-                label.classList.remove('glass');
-            }
-            
-            radio?.addEventListener('change', () => {
-                document.querySelectorAll('.payment-label').forEach(l => {
-                    l.classList.remove('bg-purple-500/20', 'border-purple-500');
-                    l.classList.add('glass');
-                });
-                if (radio.checked) {
-                    label.classList.remove('glass');
-                    label.classList.add('bg-purple-500/20', 'border-purple-500');
-                }
-            });
+        document.querySelectorAll('.payment-radio').forEach(radio => {
+            radio.addEventListener('change', () => this.syncPaymentLabels());
         });
+        this.syncPaymentLabels();
+    }
+
+    syncPaymentLabels() {
+        document.querySelectorAll('.payment-label').forEach(label => {
+            const checked = label.querySelector('.payment-radio')?.checked;
+            label.classList.toggle('bg-purple-500/20', checked);
+            label.classList.toggle('border-purple-500', checked);
+            label.classList.toggle('glass', !checked);
+        });
+    }
+
+    todayString() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    }
+
+    escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    paymentLabel(method) {
+        return { click: 'Click', payme: 'Payme', cash: 'Naqd' }[method] || method;
     }
 
     initTheme() {
@@ -1059,8 +1063,11 @@ class EventRideApp {
 
         document.getElementById('backToCreateBtn')?.addEventListener('click', () => this.showJoinPage());
         document.getElementById('viewResultsFromJoinBtn')?.addEventListener('click', () => {
-            this.showCalculations();
-            this.switchTab('results');
+            if (this.showCalculations()) this.switchTab('results');
+        });
+        document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.sendContactMessage();
         });
         document.getElementById('backToJoinFromResultsBtn')?.addEventListener('click', () => this.showJoinPage());
         document.getElementById('resetFromResultsBtn')?.addEventListener('click', () => this.resetAll());
@@ -1090,7 +1097,11 @@ class EventRideApp {
         if (activeTabBtn) {
             activeTabBtn.classList.add('active-tab');
             activeTabBtn.classList.remove('text-gray-600', 'dark:text-white/70');
+            activeTabBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         }
+
+        // Footer links and buttons further down open the new page at its top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         
         if (tabName === 'results' && this.eventData) this.showCalculations();
     }
@@ -1101,9 +1112,9 @@ class EventRideApp {
     }
 
     createEvent() {
-        const eventName = document.getElementById('eventName').value;
-        const startLocation = document.getElementById('startLocation').value;
-        const destination = document.getElementById('destination').value;
+        const eventName = document.getElementById('eventName').value.trim();
+        const startLocation = document.getElementById('startLocation').value.trim();
+        const destination = document.getElementById('destination').value.trim();
         const eventDate = document.getElementById('eventDate').value;
         const eventTime = document.getElementById('eventTime').value;
         const participantsCount = parseInt(document.getElementById('participantsCount').value);
@@ -1111,6 +1122,16 @@ class EventRideApp {
 
         if (!eventName || !startLocation || !destination || !eventDate || !eventTime) {
             this.showToast('Iltimos, barça maydonlarni töldiring!', 'error');
+            return;
+        }
+
+        if (!Number.isInteger(participantsCount) || participantsCount < 2 || participantsCount > 20) {
+            this.showToast('Qatnaşçilar soni 2 dan 20 gaça bölishi kerak!', 'error');
+            return;
+        }
+
+        if (eventDate < this.todayString()) {
+            this.showToast("Ötib ketgan sanani tanlab bölmaydi!", 'error');
             return;
         }
 
@@ -1139,21 +1160,21 @@ class EventRideApp {
             <div class="flex flex-col md:flex-row justify-between gap-4">
                 <div>
                     <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                        <i class="fas fa-calendar-day text-amber-500"></i> ${this.eventData.eventName}
+                        <i class="fas fa-calendar-day text-amber-500"></i> ${this.escapeHtml(this.eventData.eventName)}
                     </h3>
                     <p class="text-gray-600 dark:text-white/80 text-sm mb-1">
                         <i class="fas fa-map-marker-alt text-amber-500 mr-2"></i>
-                        ${this.eventData.startLocation} → ${this.eventData.destination}
+                        ${this.escapeHtml(this.eventData.startLocation)} → ${this.escapeHtml(this.eventData.destination)}
                     </p>
                     <p class="text-gray-600 dark:text-white/80 text-sm">
                         <i class="fas fa-clock text-amber-500 mr-2"></i>
-                        ${this.eventData.eventDate} | ${this.eventData.eventTime}
+                        ${this.escapeHtml(this.eventData.eventDate)} | ${this.escapeHtml(this.eventData.eventTime)}
                     </p>
                 </div>
                 <div class="bg-gray-100 dark:bg-black/30 rounded-xl p-3 text-center">
                     <p class="text-gray-500 dark:text-white/60 text-xs">Taksi narxi</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-white">${this.eventData.taxiPrice.toLocaleString()} söm</p>
-                    <p class="text-xs text-purple-600 dark:text-purple-400">${this.eventData.taxiType.toUpperCase()}</p>
+                    <p class="text-xs text-purple-600 dark:text-purple-400">${this.escapeHtml(this.eventData.taxiType.toUpperCase())}</p>
                 </div>
             </div>
             <div class="mt-4 pt-4 border-t border-gray-200 dark:border-amber-400/30">
@@ -1191,7 +1212,7 @@ class EventRideApp {
             return;
         }
 
-        const name = document.getElementById('participantName').value;
+        const name = document.getElementById('participantName').value.trim();
         const amount = parseInt(document.getElementById('contributionAmount').value);
         const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value;
 
@@ -1211,10 +1232,11 @@ class EventRideApp {
         document.getElementById('joinForm').reset();
         document.getElementById('participantName').value = '';
         document.getElementById('contributionAmount').value = '';
-        
+        this.syncPaymentLabels();
+
         this.saveToLocalStorage();
         this.updateEventSummary();
-        this.showToast(`${name} muvaffaqiyatli qöşildi!`, 'success');
+        this.showToast(`${this.escapeHtml(name)} muvaffaqiyatli qöşildi!`, 'success');
         this.updateLiveStats();
         
         if (this.participants.length === this.eventData.participantsCount) {
@@ -1230,7 +1252,7 @@ class EventRideApp {
     showCalculations() {
         if (!this.eventData || this.participants.length === 0) {
             this.showToast('Heç qanday qatnaşçi yöq!', 'error');
-            return;
+            return false;
         }
 
         const totalCollected = this.participants.reduce((sum, p) => sum + p.amount, 0);
@@ -1249,9 +1271,9 @@ class EventRideApp {
         this.participants.forEach(p => {
             const row = tbody.insertRow();
             row.className = 'border-b border-gray-200 dark:border-white/10';
-            row.insertCell(0).innerHTML = `<span class="text-gray-900 dark:text-white py-3 px-4 block"><i class="fas fa-user text-purple-500 mr-2"></i>${p.name}</span>`;
+            row.insertCell(0).innerHTML = `<span class="text-gray-900 dark:text-white py-3 px-4 block"><i class="fas fa-user text-purple-500 mr-2"></i>${this.escapeHtml(p.name)}</span>`;
             row.insertCell(1).innerHTML = `<span class="text-gray-900 dark:text-white py-3 px-4 block">${p.amount.toLocaleString()} söm</span>`;
-            row.insertCell(2).innerHTML = `<span class="text-gray-900 dark:text-white py-3 px-4 block"><i class="fas ${p.paymentMethod === 'click' ? 'fa-credit-card' : p.paymentMethod === 'payme' ? 'fa-mobile-alt' : 'fa-money-bill'} mr-1"></i> ${p.paymentMethod.toUpperCase()}</span>`;
+            row.insertCell(2).innerHTML = `<span class="text-gray-900 dark:text-white py-3 px-4 block"><i class="fas ${p.paymentMethod === 'click' ? 'fa-credit-card' : p.paymentMethod === 'payme' ? 'fa-mobile-alt' : 'fa-money-bill'} mr-1"></i> ${this.escapeHtml(this.paymentLabel(p.paymentMethod))}</span>`;
             row.insertCell(3).innerHTML = `<span class="py-3 px-4 block ${p.status === 'paid' ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-400'} font-semibold">${p.status === 'paid' ? '✅ Tölangan' : '⚠️ Qisman'}</span>`;
         });
 
@@ -1263,13 +1285,17 @@ class EventRideApp {
             `;
             savingsMsg.className = 'mt-6 p-4 rounded-xl text-center font-semibold bg-red-100 dark:bg-red-500/20 border border-red-300 dark:border-red-400/30';
         } else {
-            const savings = totalCollected - taxiPrice;
+            // Each person pays a share instead of the whole taxi fare
+            const savings = taxiPrice - perPersonFair;
+            const surplus = totalCollected - taxiPrice;
+            const surplusText = surplus > 0 ? ` Ortiqça ${surplus.toLocaleString()} söm yiğildi.` : '';
             savingsMsg.innerHTML = `
                 <i class="fas fa-chart-line text-green-500 mr-2"></i>
-                <span class="text-green-700 dark:text-green-300">🎉 Ajoyib! Siz ${savings.toLocaleString()} söm tejadingiz!</span>
+                <span class="text-green-700 dark:text-green-300">🎉 Ajoyib! Taksi puli töliq yiğildi, har bir kişi ${savings.toLocaleString()} söm tejadi.${surplusText}</span>
             `;
             savingsMsg.className = 'mt-6 p-4 rounded-xl text-center font-semibold bg-green-100 dark:bg-green-500/20 border border-green-300 dark:border-green-400/30';
         }
+        return true;
     }
 
     updateLiveStats() {
@@ -1278,6 +1304,8 @@ class EventRideApp {
             const totalCollected = this.participants.reduce((sum, p) => sum + p.amount, 0);
             const savingsPercent = Math.round((totalCollected / this.eventData.taxiPrice) * 100);
             document.getElementById('liveSavingsPercent').innerHTML = savingsPercent > 100 ? 100 : savingsPercent;
+        } else {
+            document.getElementById('liveSavingsPercent').innerHTML = 0;
         }
     }
 
@@ -1291,15 +1319,74 @@ class EventRideApp {
         setTimeout(() => toast.remove(), 3000);
     }
 
-    showDemo() {
-        this.showToast('Demo versiyasi tez kunda!', 'success');
+    loadDemo() {
+        const date = new Date();
+        date.setDate(date.getDate() + 7);
+        const pad = n => String(n).padStart(2, '0');
+        this.eventData = {
+            eventName: 'Navröz konserti 2027',
+            startLocation: 'Çilonzor metro bekati',
+            destination: 'Tashkent City, Humo Arena',
+            eventDate: `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`,
+            eventTime: '19:00',
+            participantsCount: 4,
+            taxiType: 'comfort',
+            taxiPrice: this.taxiPrices.comfort,
+            perPersonExpected: Math.ceil(this.taxiPrices.comfort / 4),
+            createdAt: new Date().toISOString()
+        };
+        this.participants = [
+            { name: 'Aziz', amount: 20000, paymentMethod: 'click' },
+            { name: 'Madina', amount: 19000, paymentMethod: 'payme' },
+            { name: 'Jasur', amount: 15000, paymentMethod: 'cash' },
+            { name: 'Nilufar', amount: 21000, paymentMethod: 'click' }
+        ].map((p, i) => ({
+            ...p,
+            id: Date.now() + i,
+            status: p.amount >= this.eventData.perPersonExpected ? 'paid' : 'partial',
+            date: new Date().toISOString()
+        }));
+        this.saveToLocalStorage();
+        this.updateEventSummary();
+        this.updateLiveStats();
+        this.showCalculations();
+        this.switchTab('results');
+        this.showToast('Demo tadbir yuklandi!', 'success');
+    }
+
+    sendContactMessage() {
+        const nameInput = document.getElementById('contactName');
+        const emailInput = document.getElementById('contactEmail');
+        const messageInput = document.getElementById('contactMessage');
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const message = messageInput.value.trim();
+
+        if (!name || !email || !message) {
+            this.showToast('Iltimos, barça maydonlarni töldiring!', 'error');
+            return;
+        }
+        if (!emailInput.checkValidity()) {
+            this.showToast("Email manzili notöğri!", 'error');
+            return;
+        }
+
+        // Front-end only demo: nothing is sent to a server
+        document.getElementById('contactForm').reset();
+        this.showToast(`Rahmat, ${this.escapeHtml(name)}! Xabaringiz qabul qilindi.`, 'success');
     }
 
     checkStoredData() {
         const saved = localStorage.getItem('eventRideData');
         if (saved) {
-            const data = JSON.parse(saved);
-            if (data.eventData && data.participants.length > 0) {
+            let data;
+            try {
+                data = JSON.parse(saved);
+            } catch (e) {
+                localStorage.removeItem('eventRideData');
+                return;
+            }
+            if (data && data.eventData && Array.isArray(data.participants)) {
                 this.eventData = data.eventData;
                 // Older saves stored the payment status in Uzbek
                 this.participants = data.participants.map(p => ({
@@ -1324,6 +1411,7 @@ class EventRideApp {
             this.eventData = null;
             this.participants = [];
             localStorage.removeItem('eventRideData');
+            document.querySelectorAll('#eventSummary, #finalEventSummary').forEach(el => { el.innerHTML = ''; });
             this.switchTab('create');
             this.updateLiveStats();
             this.showToast('Barça ma\'lumotlar tozalandi!', 'success');
